@@ -1,4 +1,5 @@
 import NavBar from "../components/Navbar.jsx";
+import Header from "../components/Header.jsx";
 
 import { useState, useEffect } from "react";
 import {LineChart, PieChart, Pie, Legend, Cell, Line, XAxis, YAxis, Tooltip} from "recharts";
@@ -22,6 +23,18 @@ function Budget(){
 	let data = [];
 
 	const colors = ["#4287F5", "#16AB2A", "#CC5F10", "#CC2010", "#370A52", "#D9B60B", "#CB0BD9", "#0BD9B6", "#0B3001", "#300701", "#050130"]
+
+	const navigate = useNavigate();
+
+	useEffect(() => {
+	
+		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
+			console.log("outta here!");
+			navigate("/");
+		}
+	}, []);
+
+
 
 
 
@@ -154,17 +167,25 @@ async function changeTarget() {
 	}
 
 
+	const time = new Date;
+	const month = time.toString().slice(4,7);
+	const year = time.toString().slice(11,15);
+	console.log("Transactions:",transactions);
+	console.log(time);
+	console.log(month);
+	console.log(year);
 
 	
-
 
 	return(
 
 		<div>
+			<Header />
 			<NavBar />
 
 				<h2>Overview</h2>
-				<table style={{ margin: "0 auto", fontSize: "1.5em", borderSpacing: "20px" }}>
+				<div style={{backgroundColor: "#111111"}}>
+				<table style={{ margin: "0 auto", fontSize: "1.5em", borderSpacing: "20px"}}>
 				
 					<tbody>
 						<tr>
@@ -192,23 +213,27 @@ async function changeTarget() {
 					</tbody>
 
 				</table>
-				<div id="goal">
+				</div>
+
+				<div className="goal" style={{marginTop: "4em"}}>
 				<h2>Goal</h2>
-				<p>{diff}/{target}</p>
+				<p style={{ fontSize: "1.5em" }}>{diff} / {target}</p>
 				<progress value={diff} max={target}/>
 				<form onSubmit={(e) => { e.preventDefault(); changeTarget(); }}>
 				
-				<input type="number" placeholder="New Target" onChange={(e) => setTarget(e.target.value)}/>
+				<input type="number" placeholder="New Target" onChange={(e) => setTarget(e.target.value)} style={{ fontSize: "1.5em" }}/>
 				
-				<button type="submit">Update</button>
+				<button style={{ fontSize: "1.5em", backgroundColor: "green" }} type="submit">Update</button>
 				
 				</form>
 		
 				</div>
 
-				<h2 style={{ marginTop: "2em" }}>Your Spending</h2>
+				<h2 style={{ marginTop: "2em", marginBottom: "2em" }}>Your Spending</h2>
+
+				<div style={{ border: "solid 2px black" }}> 
 			
-				<PieChart style={{ float: "left"  }} width={600} height={600}>
+				<PieChart style={{ float: "left" }} width={600} height={600}>
 				<Pie 
 					data={data}
 					dataKey="value"
@@ -220,22 +245,43 @@ async function changeTarget() {
 					<Cell key={`cell-${index}`} fill={colors[index]} />
 				))}
 				</Pie>
-				<Tooltip labelStyle={{color: "black"}} contentStyle={{color: "black"}} itemStyle={{color: "black"}} />
-				<Legend />
+				<Tooltip     content={({ active, payload, label }) => {
+        if (!active || !payload || !payload.length) {
+            return null;
+        }
+
+        return (
+            <div
+                style={{
+                  
+                    color: "black",
+                    padding: "10px",
+                    border: "1px solid #ccc"
+                }}
+            >
+                <div>{label}</div>
+                <div>
+                    Price: ${payload[0].value}	
+                </div>
+	
+            </div>
+        );
+    }} />
+				<Legend  />
 				</PieChart>
 			
 				
 				
-		
-				<div className="breakdown" style={{float: "right" }}>
-					<h2>Breakdown</h2>
+			<h2>Breakdown</h2>
+				<div className="breakdown" style={{margin: "0 auto", overflowY: "auto", maxHeight: "500px", backgroundColor: "#111111"  }}>
+			
 					{data.map((entry) => (
 						<p key={entry.name} style={{ padding: "1em"}}>{entry.name}: ${entry.value} ({entry.percent*100}%)</p>
 					))}
 			
 				</div>
 
-
+			</div>
 
 		
 		</div>

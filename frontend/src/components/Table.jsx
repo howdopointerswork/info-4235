@@ -49,10 +49,10 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 		console.log("Update here");
 		console.log("TID: " + tID);
 
-		const removed = restore.filter(val => val.id !== tID);
+	/*	const removed = restore.filter(val => val.id !== tID);
 		setRestore(removed);
 		const removedT = transactions.filter(val => val.id !== tID);
-		setTransactions(removedT);
+		setTransactions(removedT);*/
 
 			
 		const transaction = {
@@ -66,14 +66,17 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 			date: ""
 		};
 		
-	
-		restore.push(transaction);
-	
-		transactions.push(transaction);	
-	
-	
+		const index = transactions.findIndex( (transaction) => transaction.id === tID);
+		const rIndex = restore.findIndex( (rest) => rest.id === tID);
+		transactions[index] = transaction;
+		restore[rindex] = transaction;
 
 	
+	//	restore.push(transaction);
+	
+	//	transactions.push(transaction);
+
+		
 
 		
 	
@@ -124,11 +127,7 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 				})
 			}
 
-		);
-		
-		
-
-			
+		);		
 
 	}
 
@@ -160,6 +159,7 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 
 
 	return(
+		<div style={{ overflowX: "auto" }}>
 		<table className="tableStyle">
 			<thead>
 			<tr>
@@ -190,8 +190,7 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 				<tr>
 
 
-					<td></td>
-					<td></td>
+				
 					<td><select value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
 										
 						<option value="housing">Housing</option>
@@ -267,6 +266,7 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 			</tbody>	
 
 		</table>
+		</div>
 
 	);
 }

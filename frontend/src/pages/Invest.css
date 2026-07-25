@@ -1,10 +1,9 @@
+
 /*the list*/
 .popular{
 
 	list-style-type: none;
-	display: flex;
-	flex-direction: horizontal;
-	justify-content: center;
+	background-color: #111111;
 	
 
 	li{
@@ -15,15 +14,18 @@
 
 /*the div*/
 .pop{
-	height: 400px;
-	overflow-y: auto;
+	display: flex;
+	overflow-x: auto;
+	justify-content: center;
+
+
 
 }
 
 .gridView{
 
-	display: grid;
-	grid-template-columns: 1fr 1fr;
+	display: flex;
+	flex-direction: column;
 	gap: 2em;
 	
 }
@@ -44,3 +46,11 @@
 	height: 400px;
 	overflow-y: auto;
 }
+
+h2{
+
+	font-size: 2em;
+
+}
+
+

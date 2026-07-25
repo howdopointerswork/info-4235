@@ -5,12 +5,22 @@ import "./Home.css";
 
 import { useState, useEffect } from "react";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function Home(){
 
 	const [news, setNews] = useState([]);
 	const [current, setCurrent] = useState(0);
 	const [markets, setMarkets] = useState([]);
+	const ID = localStorage.getItem("ID");
+	const navigate = useNavigate();
+
+	useEffect(() => {
+		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
+			console.log("outta here!");
+			navigate("/");
+		}
+	}, []);
 
 useEffect(() => {
 	

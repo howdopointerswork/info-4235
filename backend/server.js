@@ -30,7 +30,9 @@ const sources = [
 	
 const cache = {};
 let marketCache = null;
+let newsCache = null;
 let lastUpdated = null;
+let lastUpdatedNews = null;
 const CACHE_TIME = 7*60*1000;
 const parser = new Parser();
 
@@ -139,6 +141,43 @@ ex.put("/target/:id", async (req, res) => {
 		res.status(500).json({error: err.message});
 	}
 
+
+});
+
+ex.delete("/share/:id", async (req, res) => {
+	const {id, userId} = req.body;
+
+	try{
+
+		const share = await prisma.stock.findFirst({
+			where: {
+				id: id,
+				userId: userId
+			}
+		});
+
+		if(!share){
+
+			console.log("Failed to delete stock");
+		}else{
+
+			console.log("Deleted stock successfully");
+
+			await prisma.stock.delete({
+				where: {
+					id: id
+				}
+			});
+
+			res.json()
+		}
+
+
+	}catch(err){
+		console.error(err);
+		res.status(500).json({error: err.message});
+
+	}
 
 });
 
@@ -301,6 +340,10 @@ ex.get("/markets", async (req, res) => {
 	}catch(err){
 
 		console.error(err);
+		if(marketCache){
+			console.log("Using market cache...");
+			return res.json(marketCache);
+		}
 		res.status(500).json( { error: err.message })
 	}
 
@@ -327,9 +370,14 @@ ex.get('/rss', async (req, res) => {
 
 ex.get('/news', async (req, res) => {
 
-	try{
+	let articles = [];
 
-		let articles = [];
+	if(newsCache && Date.now() - lastUpdatedNews < CACHE_TIME){
+		console.log("Using market cache");
+		return res.json(newsCache);
+	}
+
+	try{
 
 		for (const source of sources){
 		
@@ -345,9 +393,18 @@ ex.get('/news', async (req, res) => {
 			);
 		}
 
-		res.json(articles.slice(0,10));
-	}catch(err){
+		articles = articles.slice(0,10);
 
+		newsCache = articles;
+		lastUpdatedNews = Date.now();
+
+		res.json(articles);
+	}catch(err){
+		console.error(err);
+		if(newsCache){
+			console.log("Using news cache...");
+			return res.json(newsCache);
+		}
 		res.status(500).json({ error: err.message });
 	}
 });
@@ -427,6 +484,32 @@ ex.get('/transaction/count/:userId', async (req, res) => {
 
 });
 
+ex.post('/share', async (req, res) => {
+	
+	const { price, shares, symbol } = req.body;
+
+	try{
+		const stock = await prisma.stock.create({
+			data: {
+				
+				price: parseFloat(price),
+				shares: Number(shares),
+				symbol: symbol,
+				user: {connect: {id: id }}
+			}
+		});
+
+		res.json(stock);
+			
+
+	}catch(err){
+
+		console.error(err);
+		res.status(500).json( {error: err.message });
+	}
+
+});
+
 
 ex.post('/transaction', async (req, res) => {
 
@@ -459,7 +542,6 @@ ex.post('/transaction', async (req, res) => {
 
 ex.get("/transaction/:userId", async (req, res) => {
 
-	console.log("Found route");
 	const { userId } = req.params; 
 	
 	const transactions = await prisma.transaction.findMany({
@@ -469,6 +551,20 @@ ex.get("/transaction/:userId", async (req, res) => {
 	console.log(transactions);
 	res.json(transactions);
 
+
+});
+
+ex.get("/share/:userId", async (req, res) => {
+
+	const { userId } = req.params;
+
+	const shares = await prisma.stock.findMany({
+
+
+		where: { userId: Number(userId) },
+	});
+
+	res.json(shares);
 
 });
 

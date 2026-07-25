@@ -5,11 +5,12 @@ import { useState, useEffect, useRef } from "react";
 import {LineChart, Line, XAxis, YAxis, Tooltip} from "recharts";
 import "./Invest.css";
 import { rowCount } from "../components/Table.jsx";
+import { useNavigate } from "react-router-dom";
 
 function Invest(){
 
 	const [stock, setStock] = useState(null);
-	const [symbol, setSymbol] = useState("");
+	const [symbol, setSymbol] = useState("AAPL");
 	const [profile, setProfile] = useState(null);
 	const [popular, setPopular] = useState([]);
 	const [history, setHistory] = useState({});
@@ -20,6 +21,8 @@ function Invest(){
 	const [expTotal, setExpTotal] = useState(0);
 	const [searchSymbol, setSearchSymbol] = useState("AAPL");
 	const [feed, setFeed] = useState([]);
+	const [shares, setShares] = useState(1);
+	const [allStocks, setAllStocks] = useState([]);
 
 
 	let rev = [];
@@ -27,11 +30,23 @@ function Invest(){
 	
 	let revSum = 0;
 	let expSum = 0;
+	let networth = 0;
 	
 
 	const ID = localStorage.getItem("ID");
 	const btnRef = useRef();
 	
+
+	const navigate = useNavigate();
+
+	useEffect(() => {
+		console.log("ID is:",localStorage.getItem("ID"));
+		console.log("Username is:",localStorage.getItem("userName"));	
+		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
+			console.log("outta here!");
+			navigate("/");
+		}
+	}, []);
 
 
 useEffect(() => {
@@ -47,7 +62,7 @@ useEffect(() => {
 
 }, []);
 
-//useEffect(() => {
+useEffect(() => {
 	async function getHistory(){
 
 		const resp = await fetch(`http://localhost:3000/stock/history/${symbol}`);
@@ -59,9 +74,82 @@ useEffect(() => {
 		setHistory(data);
 
 	}
-//	getHistory();
-//		}, []);
+
+
+	getHistory();
+		}, []);
+
+
+
+
+
+	async function addStock(e){
+		
+		e.preventDefault();
+			
+		console.log("adding...");
+
+		console.log("Symbol:",symbol);
+		console.log("Search Symbol:", searchSymbol);
+
+		setSymbol(searchSymbol);
+
+		console.log("Symbol After:",symbol);
+
+		const resp = await fetch(
+			"http://localhost:3000/share",
+			{
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					price: stock.c,
+					shares: shares,
+					symbol: symbol.toUpperCase()
+
+					
+					
+
+				}),
+
+			});
 	
+
+		const res = await resp.json();
+
+		const res2 = await fetch(`http://localhost:3000/share/${ID}`);
+		const data = await res2.json();
+
+		setAllStocks(data);	
+					
+		
+
+	}
+
+
+useEffect(() => {
+	async function fetchStocks() {	
+			
+		const res = await fetch(`http://localhost:3000/share/${ID}`);
+		const data = await res.json();
+
+		setAllStocks(data);
+	
+
+
+	
+		}
+
+	fetchStocks();
+	getFeed();
+	searchStock();
+
+
+}, []);
+
+
+
 
 	async function getFeed(){
 
@@ -142,9 +230,11 @@ useEffect(() => {
 		console.log("search symbol:",searchSymbol);
 	
 		console.log("symbol:",symbol);
+
+		setSymbol(searchSymbol);
 	
 		if(symbol != ""){
-		const resp = await fetch(`http://localhost:3000/stock/${symbol}`);
+		const resp = await fetch(`http://localhost:3000/stock/${searchSymbol}`);
 
 		const data = await resp.json();
 
@@ -152,7 +242,7 @@ useEffect(() => {
 
 		setStock(data);
 
-		const profileResp = await fetch(`http://localhost:3000/stock/profile/${symbol}`);
+		const profileResp = await fetch(`http://localhost:3000/stock/profile/${searchSymbol}`);
 
 		const profileData = await profileResp.json();
 
@@ -163,21 +253,33 @@ useEffect(() => {
 		}
 	}
 
-
-
+	async function deleteStock(sID){
 	
-	
-	function conductSearch(){
+		console.log("Deleting " + sID);
+		
+		const removed = allStocks.filter(val => val.id !== sID);
+		setAllStocks(removed);
+		
+		const resp = await fetch(`http://localhost:3000/share/${sID}`,
+			{
+				method: "DELETE",
 
-		setSymbol(searchSymbol);
+				headers: {
+					"Content-Type": "application/json"
+				},
 
+				body: JSON.stringify({
+					id: sID,
+					userId: Number(localStorage.getItem("ID"))
+				})
+			}
 
-		if(symbol != ""){
-
-			getHistory();
-			searchStock();
-		}
+		);
 	}
+
+	
+	
+
 	
 
 	const chartData = history && history["Time Series (Daily)"] ? Object.entries(history["Time Series (Daily)"]).map(([date, values]) => ({
@@ -192,7 +294,7 @@ useEffect(() => {
 
 
 	
-
+	console.log("Chart data:",chartData);
 
 	if(transactions.length == count && gains && count > 0){
 		
@@ -223,6 +325,13 @@ useEffect(() => {
 
 	}
 
+
+	for(const allStock of allStocks){
+
+		networth += (allStock.price * allStock.shares);
+	}
+
+
 	return(
 		<div className="main">
 
@@ -230,33 +339,72 @@ useEffect(() => {
 
 			<NavBar />
 		
-
+			<h2>Dashboard</h2>
 			<div className="stats" style={{ margin: "5em" }}>
 				<table style= {{ margin: "0 auto" }}>
 					<thead>
 						<tr> 
-							<td style={{ padding: "2em" }}><h2>Total Transactions</h2></td>
-							<td style={{ padding: "2em" }}><h2>Total Gain</h2></td>
-							<td style={{ padding: "2em" }}><h2>Total Invested</h2></td>
-
-						</tr>
+							<td style={{ padding: "2em" }}><h2>Total Stocks</h2></td>
+							<td style={{ padding: "2em" }}><h2>Invested</h2></td>
+												</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td>{count}</td>
-							<td style={{ color: revTotal-expTotal > 0 ? "green" : "red" }}>${revTotal-expTotal}</td>
-							<td style={{ color: "green" }}>${revTotal}</td>
-						</tr>
+							<td style={{ fontSize: "2em" }}>{allStocks.length}</td>
+							<td style={{ color: revTotal-expTotal > 0 ? "green" : "red", fontSize: "2em" }}>${networth}</td>
+												</tr>
 					</tbody>
 				</table>
 			</div>
+
+			<h2 style={{ borderBottom: "2px solid white" }}>My Stocks</h2>
+			<div className="yourStocks" style={{marginTop: "4em", overflowY: "auto", maxHeight: "400px", backgroundColor: "#111111"}}>
+			
+		
+
+			<table style={{ margin: "0 auto", fontSize: "2em" }}>
+
+			<thead> 
+
+							<tr>
+					<td>Symbol</td>
+					<td>Price</td>
+					<td>Shares</td>
+				</tr>
+			</thead>
+				
+			<tbody>
+			
+				{allStocks.map((allStock) => {
+
+				return(
+				<tr key={allStock.id}>
+						
+				<td style={{ padding: "0.5em" }}>{allStock.symbol}</td>
+				<td style={{ padding: "0.5em" }}>${allStock.price}</td>
+				<td style={{ padding: "0.5em" }}>{allStock.shares}</td>
+				<td style={{ padding: "0.5em" }}><button style={{ fontSize: "1em" }} onClick={() => deleteStock(allStock.id)}>Remove</button></td>
+
+				</tr>
+				);
+
+				})}
+			</tbody>
+			</table>
+
+		
+			</div>
+
+
 		
 			<div className="gridView">
+			<h2 style={{ marginTop: "2em",  borderBottom: "2px solid white" }}>Search Stocks</h2>
+			<div className="search" style={{ marginTop: "4em" }}>
 
-			<div className="search">
+			<input value={searchSymbol} onChange={(e) => setSearchSymbol(e.target.value)} placeholder="Find Stock" style={{ fontSize: "2em", textAlign: "center" }} />
+		
 
-			<input value={searchSymbol} onChange={(e) => setSearchSymbol(e.target.value)} placeholder="Find Stock" />
-			<button ref={btnRef} onClick={() => {setSymbol(searchSymbol); conductSearch(); getFeed() }}>Search</button>
+			<button ref={btnRef} onClick={() => {searchStock() }} style={{ fontSize: "2em" }}>Search</button>
 			
 			{profile && (
 
@@ -286,10 +434,10 @@ useEffect(() => {
 							<td>Price: ${stock.c}</td>
 						</tr>
 						<tr>
-							<td>Changes Today: {stock.d}%</td>
+							<td style={{ color: stock.d > 0 ? "green" : "red"}}>Changes Today: {stock.d}%</td>
 						</tr>
 						<tr>
-							<td>Percent Change: {stock.dp}%</td>
+							<td style={{ color: stock.dp > 0 ? "green" : "red" }}>Percent Change: {stock.dp}%</td>
 						</tr>
 						<tr>
 							<td>High: ${stock.h}</td>
@@ -303,49 +451,84 @@ useEffect(() => {
 						<tr>
 							<td>Previous Close: ${stock.pc}</td>
 						</tr>
+
+						
+							
+					
 						</tbody>
 					</table>
+
+					<form onSubmit={addStock}> 
+							<input type="number" value={shares} placeholder="# of Shares" onChange={(e) => setShares(e.target.value)} style={{ fontSize: "2em" }}/>
+
+							<button type="submit" style={{fontSize: "2em", backgroundColor: "green"}}>Add Stock</button>
+							</form>
+		
 				</div>
 			)}
 				</div>
 
 				<div className="chart">
 					
-					<LineChart width={700} height={300} data={chartData}>
+					<LineChart width={1000} height={300} data={chartData} onMouseMove={(e) => {
+        console.log("index", e.activeTooltipIndex);
+        console.log("payload", e.activePayload);
+        console.log("chartData item", chartData[e.activeTooltipIndex]);
+    }}>
 					<XAxis dataKey="date"/>
-					<YAxis/>
-					<Tooltip/>
-					<Line type="monotone" dataKey="price" />
+					<YAxis />
+
+		<Tooltip     content={({ active, payload, label }) => {
+        if (!active || !payload || !payload.length) {
+            return null;
+        }
+
+        return (
+            <div
+                style={{
+                    backgroundColor: "",
+                    color: "black",
+                    padding: "10px",
+                    border: "1px solid #ccc"
+                }}
+            >
+                <div>{label}</div>
+                <div>
+                    Price: ${payload[0].value}
+                </div>
+            </div>
+        );
+    }}/>
+					<Line type="monotone" dataKey="price" name="Price" />
 					</LineChart>
 
 				</div>
 				
 		
 
-
+			<h2 style={{ marginTop: "2em", borderBottom: "2px solid white" }}>Popular</h2>
 			<div className="pop">
-				<h2>Popular Stocks</h2>
-
+			
 				{popular.map(stock => (
 
-					<div className="pop" key={stock.symbol}>
+					<div key={stock.symbol}>
 
 						<h3>{stock.symbol}</h3>
 						<ul className="popular">
 						<li>Price: ${stock.price}</li>
-						<li>Change: {stock.change}</li>
-						<li>{stock.percentChange}%</li>
+						<li style={{ color: stock.change > 0 ? "green" : "red" }}>Change: {stock.change}</li>
+						<li style={{ color: stock.percentChange > 0 ? "green" : "red" }}>{stock.percentChange}%</li>
 						</ul>
 					</div>
 				))}
 
 			</div>
 
-
+			<h2 style={{ marginTop: "2em", borderBottom: "solid 2px white" }}>News: {symbol}</h2>
 			<div className="feed">
 			{feed.map((article) => (
-					<div key={article.guid || article.link}>
-						<h2>{article.title}</h2>
+					<div style={{ margin: "4em", border: "2px solid white", padding: "1em"}} key={article.guid || article.link}>
+						<h2 style={{ fontStyle: "italic" }}>{article.title}</h2>
 						<p>{article.contentSnippet}</p>
 						<a href={article.link} target="_blank" rel="noreferrer">Read More</a>
 				

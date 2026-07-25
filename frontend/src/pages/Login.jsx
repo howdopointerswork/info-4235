@@ -56,12 +56,14 @@ function Login(){
 
 	}
 	
-	if(username != ""){
+	if(localStorage.getItem("userName") != ""){
+
 	
 		getUser(username);
 		
 	}
-
+//	console.log(localStorage.getItem("ID"));
+//	console.log(localStorage.getItem("userName"));
 
 	return (
 

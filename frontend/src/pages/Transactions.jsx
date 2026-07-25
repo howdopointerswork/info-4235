@@ -1,10 +1,14 @@
 import NavBar from '../components/NavBar.jsx';
 import Button from '../components/Button.jsx';
 import Table from '../components/Table.jsx';
+import Header from '../components/Header.jsx';
+
 
 import "./Transactions.css";
 import { rowCount } from "../components/Table.jsx";
 import { useState, useEffect } from "react";
+
+import { useNavigate } from "react-router-dom";
 
 function Transactions(){
 
@@ -29,6 +33,16 @@ function Transactions(){
 	const user = localStorage.getItem("userName");
 	const ID = localStorage.getItem("ID");
 	let copyTransactions = [...transactions];
+
+	const navigate = useNavigate();
+
+	useEffect(() => {
+	
+		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
+			console.log("outta here!");
+			navigate("/");
+		}
+	}, []);
 
 
 	
@@ -89,7 +103,7 @@ useEffect(() => {
 
 
 
-	async function search(e){
+	async function search(e) {
 		
 		e.preventDefault();
 
@@ -130,10 +144,10 @@ useEffect(() => {
 
 
 
-	async function sortArray(e){
+	async function sortArray(e) {
 		e.preventDefault();
 	
-		if(sortBy != ""){
+		if(sortBy != "" && transaction){
 			if(sortBy == "amount" && orderBy == "ascending"){
 			
 				copyTransactions = [...transactions].sort((a,b) => a.amount - b.amount);
@@ -178,6 +192,7 @@ useEffect(() => {
 			if(sortBy == "date" && orderBy == "ascending"){
 				
 				copyTransactions = [...transactions].sort((a,b) => a.date.toString().localeCompare(b.date.toString()));
+
 				console.log("working...");
 				setTransactions(copyTransactions);
 
@@ -252,14 +267,16 @@ useEffect(() => {
 
 	return (
 
-		<body>
+		<div>
+
+		<Header />	
 		
 		<div id="transactionsButtons">
 			<NavBar />
 		
 		
 
-			<input id="import" type="file" name="import" id="import"/>
+		
 
 			<div>
 				
@@ -274,7 +291,7 @@ useEffect(() => {
 			<ul id="addTransaction" style={{display: active ? "block" : "none"}}>
 				<li>
 					
-					<input type="number" name="amount" placeholder="Enter amount" value={amount} onChange={(e) => setAmount(e.target.value)}/>
+					<input type="number" name="amount" placeholder="Enter amount" onChange={(e) => setAmount(e.target.value)}/>
 				</li>
 
 				<li>
@@ -358,7 +375,7 @@ useEffect(() => {
 
 		</div>
 
-		</body>
+		</div>
 	);
 }
 
