@@ -17,6 +17,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jquery": "^4.0.0",
+    "postgresql": "^0.0.1",
     "prisma": "^5.22.0",
     "rss-parser": "^3.13.0"
   },
