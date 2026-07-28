@@ -54,30 +54,42 @@ function Login(){
 	return (
 
 		<div className="auth-page">
-			<section className="auth-card">
-				<p className="eyebrow">Welcome back</p>
-				<h1>Log In</h1>
-				<p className="auth-copy">Use your demo account to continue into the dashboard.</p>
+			<div className="auth-layout">
+				<header className="auth-nav">
+					<div className="auth-nav-brand">
+						<img src="/moosestaxx-logo.svg" alt="MooseStaxx logo" width={42} height={42} />
+						<div>
+							<strong>MooseStaxx</strong>
+							<span>Personal Finance Tracker</span>
+						</div>
+					</div>
+				</header>
 
-				<form className="auth-form" onSubmit={authUser}>
+				<section className="auth-card">
+					<p className="eyebrow">Welcome back</p>
+					<h1>Log In</h1>
+					<p className="auth-copy">Use your demo account to continue into the dashboard.</p>
 
-				<input 
-					value={username}
-					onChange={(e) => setUsername(e.target.value)}
-					placeholder="Username"
-				/>
+					<form className="auth-form" onSubmit={authUser}>
 
-				<input
-					type="password"
-					value={password}
-					onChange={(e) => setPassword(e.target.value)}
-					placeholder="Password"
-				/>
+					<input 
+						value={username}
+						onChange={(e) => setUsername(e.target.value)}
+						placeholder="Username"
+					/>
 
-				<button type="submit">Login</button>
+					<input
+						type="password"
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
+						placeholder="Password"
+					/>
 
-				</form>
-			</section>
+					<button type="submit">Login</button>
+
+					</form>
+				</section>
+			</div>
 
 
 
