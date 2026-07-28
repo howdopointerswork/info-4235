@@ -1,0 +1,90 @@
+.budget-shell {
+	width: min(1240px, 100%);
+	margin: 0 auto;
+	padding: 0 24px 48px;
+}
+
+.budget-shell h2 {
+	font-size: clamp(1.4rem, 2vw, 2rem);
+	margin: 0 0 16px;
+}
+
+.budget-shell .goal,
+.budget-shell .breakdown,
+.budget-shell .pie-shell,
+.budget-shell .budgetCard {
+	padding: 20px;
+	margin-top: 24px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+.budget-shell table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.budget-shell td,
+.budget-shell th {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+}
+
+.budget-shell progress {
+	width: min(100%, 520px);
+	height: 14px;
+	border-radius: 999px;
+	overflow: hidden;
+	accent-color: var(--accent);
+}
+
+.budget-shell form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	margin-top: 16px;
+}
+
+.budget-shell input,
+.budget-shell button,
+.budget-shell select,
+.budget-shell textarea {
+	border-radius: var(--radius-md);
+	border: 1px solid var(--line-strong);
+	background: rgba(15, 23, 42, 0.72);
+	color: var(--text-strong);
+	padding: 12px 14px;
+}
+
+.budget-shell button {
+	background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+	border: none;
+	color: white;
+	font-weight: 600;
+}
+
+.budget-shell .recharts-wrapper {
+	background: var(--surface);
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	padding: 16px;
+}
+
+.budget-shell .breakdown {
+	max-height: 500px;
+	overflow-y: auto;
+}
+
+.budget-shell .breakdown p {
+	padding: 12px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.budget-shell .breakdown p:last-child {
+	border-bottom: none;
+}

@@ -1,16 +1,13 @@
-*{
-
-	color: white;
-}
-
 .tableStyle{
-	color: black;
+	color: var(--text-strong);
 /*	margin: 0 auto;*/
 	padding-top: 2em;
+	background: transparent;
 
 	td{
 		padding: 1.5em;
-		border-top: 1px dashed white;
+		border-top: 1px dashed var(--line);
+		color: var(--text-strong);
 	}
 
 	input{
@@ -20,7 +17,6 @@
 
 
 		
-
 	select{
 		width: auto;
 		font-size: 0.5em;

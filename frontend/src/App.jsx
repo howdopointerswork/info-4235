@@ -20,11 +20,11 @@ function App() {
   return (
 	<BrowserRouter>
 		<Routes>
-	  		<Route path="/" element={<Login />} />
+	  		  <Route path="/" element={<Login />} />
 			<Route path="/home" element={<Home />} />
-	  		<Route path="/transactions" element={<Transactions />} />
-	  		<Route path="/budgeting" element={<Budget />} />
-	  		<Route path="/investing" element={<Invest />} />
+	  		  <Route path="/transactions" element={<Transactions />} />
+	  		  <Route path="/budgeting" element={<Budget />} />
+	  		  <Route path="/investing" element={<Invest />} />
 		</Routes>
 	</BrowserRouter>
 	);

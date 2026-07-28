@@ -1,7 +1,6 @@
 import NavBar from '../components/NavBar.jsx';
 import Button from '../components/Button.jsx';
 import Table from '../components/Table.jsx';
-import Header from '../components/Header.jsx';
 
 
 import "./Transactions.css";
@@ -266,11 +265,6 @@ useEffect(() => {
 
 
 	return (
-
-		<div>
-
-		<Header />	
-		
 		<div id="transactionsButtons">
 			<NavBar />
 		
@@ -372,8 +366,6 @@ useEffect(() => {
 
 
 			<Table headers={headers} transactions={copyTransactions} setTransactions={setTransactions} restore={restore} setRestore={setRestore} id="transactionsTable"/>
-
-		</div>
 
 		</div>
 	);

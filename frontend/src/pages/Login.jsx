@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
@@ -8,6 +8,14 @@ function Login(){
 
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
+
+	useEffect(() => {
+		const storedUser = localStorage.getItem("userName");
+		const storedId = localStorage.getItem("ID");
+		if (storedUser && storedUser.trim() !== "" && storedId && storedId !== "0") {
+			navigate("/home");
+		}
+	}, [navigate]);
 
 	async function authUser(e) {
 
@@ -33,7 +41,9 @@ function Login(){
 
 		if(res.success){
 			console.log("YES");
-			localStorage.setItem("userName", username);
+			const resolvedUsername = (res.user?.username || username || "").trim();
+			localStorage.setItem("userName", resolvedUsername);
+			localStorage.setItem("ID", res.user.id);
 			navigate("/home");
 		}else{
 
@@ -41,52 +51,33 @@ function Login(){
 		}
 	}
 
-
-
-	async function getUser(username){
-
-		const resp = await fetch(`http://localhost:3000/User/${username}`);
-
-		const res = await resp.json();
-		
-	
-		localStorage.setItem("ID", res.id);
-
-
-
-	}
-	
-	if(localStorage.getItem("userName") != ""){
-
-	
-		getUser(username);
-		
-	}
-//	console.log(localStorage.getItem("ID"));
-//	console.log(localStorage.getItem("userName"));
-
 	return (
 
-		<div>
-			<h1>Log In</h1>
+		<div className="auth-page">
+			<section className="auth-card">
+				<p className="eyebrow">Welcome back</p>
+				<h1>Log In</h1>
+				<p className="auth-copy">Use your demo account to continue into the dashboard.</p>
 
-			<form onSubmit={authUser}>
+				<form className="auth-form" onSubmit={authUser}>
 
-			<input 
-				value={username}
-				onChange={(e) => setUsername(e.target.value)}
-				
-			/>
+				<input 
+					value={username}
+					onChange={(e) => setUsername(e.target.value)}
+					placeholder="Username"
+				/>
 
-			<input
-				type="password"
-				value={password}
-				onChange={(e) => setPassword(e.target.value)}
-			/>
+				<input
+					type="password"
+					value={password}
+					onChange={(e) => setPassword(e.target.value)}
+					placeholder="Password"
+				/>
 
-			<button type="submit">Login</button>
+				<button type="submit">Login</button>
 
-			</form>
+				</form>
+			</section>
 
 
 

@@ -1,56 +1,170 @@
-
-/*the list*/
-.popular{
-
-	list-style-type: none;
-	background-color: #111111;
-	
-
-	li{
-		padding: 0.5em;
-
-	}
-}
-
-/*the div*/
-.pop{
-	display: flex;
-	overflow-x: auto;
-	justify-content: center;
-
-
-
-}
-
-.gridView{
-
-	display: flex;
-	flex-direction: column;
-	gap: 2em;
-	
-}
-
-.profile{
-
+.main {
+	width: min(1240px, 100%);
 	margin: 0 auto;
-	text-align: center;
+	padding: 0 24px 48px;
 }
 
-.stats{
-
-	background-color: #111111;
+.main h2 {
+	margin: 0 0 16px;
+	font-size: clamp(1.4rem, 2vw, 2rem);
+	letter-spacing: -0.02em;
 }
 
-.feed{
+.stats {
+	display: flex;
+	justify-content: center;
+	padding: 18px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	margin: 24px 0;
+}
 
-	height: 400px;
+.stats table {
+	min-width: 320px;
+}
+
+.yourStocks {
+	margin-top: 24px;
+	padding: 16px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	max-height: 420px;
 	overflow-y: auto;
 }
 
-h2{
-
-	font-size: 2em;
-
+.yourStocks table {
+	width: 100%;
+	border-collapse: collapse;
 }
 
+.yourStocks td,
+.yourStocks th {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--line);
+}
 
+.yourStocks button,
+.search button,
+.search input {
+	border-radius: var(--radius-md);
+	border: 1px solid var(--line-strong);
+	background: rgba(15, 23, 42, 0.72);
+	color: var(--text-strong);
+}
+
+.yourStocks button {
+	padding: 10px 14px;
+	background: rgba(248, 113, 113, 0.12);
+	border-color: rgba(248, 113, 113, 0.2);
+	color: #fecaca;
+}
+
+.gridView {
+	display: grid;
+	gap: 24px;
+	margin-top: 32px;
+}
+
+.search {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	padding: 16px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+.search input {
+	flex: 1 1 260px;
+	min-width: 240px;
+	padding: 12px 14px;
+}
+
+.search button {
+	padding: 12px 18px;
+	background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+	border: none;
+	color: white;
+	font-weight: 600;
+}
+
+.profile {
+	margin: 0 auto;
+	text-align: center;
+	padding: 16px;
+	border-radius: 18px;
+	background: rgba(15, 23, 42, 0.72);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+.profile img {
+	margin: 0 auto 12px;
+	border-radius: 16px;
+}
+
+.chart {
+	padding: 18px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	overflow-x: auto;
+}
+
+.pop {
+	display: flex;
+	gap: 16px;
+	overflow-x: auto;
+	padding: 16px 2px 4px;
+}
+
+.popular {
+	list-style: none;
+	padding: 0;
+	margin: 12px 0 0;
+	min-width: 220px;
+	background: rgba(15, 23, 42, 0.72);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	box-shadow: var(--shadow);
+	overflow: hidden;
+}
+
+.popular li {
+	padding: 12px 16px;
+	border-top: 1px solid var(--line);
+}
+
+.popular li:first-child {
+	border-top: none;
+	font-weight: 600;
+}
+
+.feed {
+	max-height: 420px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.feed > div {
+	margin: 0 0 16px;
+	padding: 18px;
+	border-radius: 18px;
+	background: rgba(15, 23, 42, 0.72);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+}
+
+@media (max-width: 900px) {
+	.main {
+		padding: 0 16px 40px;
+	}
+}

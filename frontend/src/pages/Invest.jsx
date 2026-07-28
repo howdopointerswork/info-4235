@@ -1,5 +1,4 @@
 import NavBar from "../components/NavBar.jsx";
-import Header from "../components/Header.jsx";
 
 import { useState, useEffect, useRef } from "react";
 import {LineChart, Line, XAxis, YAxis, Tooltip} from "recharts";
@@ -485,12 +484,13 @@ useEffect(() => {
 
         return (
             <div
-                style={{
-                    backgroundColor: "",
-                    color: "black",
-                    padding: "10px",
-                    border: "1px solid #ccc"
-                }}
+				style={{
+					backgroundColor: "#ffffff",
+					color: "#0f172a",
+					padding: "10px",
+					border: "1px solid #cbd5e1",
+					borderRadius: "10px"
+				}}
             >
                 <div>{label}</div>
                 <div>

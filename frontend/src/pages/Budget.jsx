@@ -1,8 +1,10 @@
-import NavBar from "../components/Navbar.jsx";
-import Header from "../components/Header.jsx";
+import NavBar from "../components/NavBar.jsx";
+
+import "./Budget.css";
 
 import { useState, useEffect } from "react";
 import {LineChart, PieChart, Pie, Legend, Cell, Line, XAxis, YAxis, Tooltip} from "recharts";
+import { useNavigate } from "react-router-dom";
 
 
 function Budget(){
@@ -179,7 +181,7 @@ async function changeTarget() {
 
 	return(
 
-		<div>
+		<div className="budget-shell">
 			<Header />
 			<NavBar />
 
@@ -252,12 +254,13 @@ async function changeTarget() {
 
         return (
             <div
-                style={{
-                  
-                    color: "black",
-                    padding: "10px",
-                    border: "1px solid #ccc"
-                }}
+				style={{
+					backgroundColor: "#ffffff",
+					color: "#0f172a",
+					padding: "10px",
+					border: "1px solid #cbd5e1",
+					borderRadius: "10px"
+				}}
             >
                 <div>{label}</div>
                 <div>
