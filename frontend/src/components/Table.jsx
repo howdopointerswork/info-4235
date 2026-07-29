@@ -25,6 +25,15 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 	
 	const ID = Number(localStorage.getItem("ID"));
 
+	function formatLabel(value) {
+		const text = String(value || "").trim();
+		if (!text) {
+			return "";
+		}
+
+		return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+	}
+
 	const [editID, setEditID] = useState(0); 
 	const [text, setText] = useState("Edit");
 
@@ -178,8 +187,8 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 				<tr>
 					<td>{transaction.id}</td>
 					<td>{transaction.date.toString().slice(0,10)}<br/>{transaction.date.toString().slice(12,16)}</td>
-					<td>{transaction.category}</td>
-					<td style={{ color: transaction.type == "income" ? "green" : "red" }}>{transaction.type}</td>
+					<td>{formatLabel(transaction.category)}</td>
+					<td style={{ color: transaction.type == "income" ? "green" : "red" }}>{formatLabel(transaction.type)}</td>
 					<td>{transaction.description}</td>
 					<td>${transaction.amount}</td>
 					<td><button className="table-action table-action-edit" onClick={() => {
