@@ -47,6 +47,7 @@ function Login(){
 
 		if(res.success){	
 			localStorage.setItem("userName", username);
+			 navigate("/home");
 			
 			if(res.user){
 				console.log("ID at login:",res.user.id);	
@@ -56,12 +57,7 @@ function Login(){
 				console.log("createUser:",res.createUser.id);
 				localStorage.setItem("ID",res.createUser.id);	
 			}
-
-		else{
-
-
-			navigate("/home");
-
+				navigate("/home");
 		}
 		
 
@@ -116,18 +112,7 @@ async function addUser(e) {
 		}
 	}
 
-<<<<<<< HEAD
 
-/*	if(localStorage.getItem("userName") != ""){
-	
-		getUser(username);
-		console.log("Getting ",username);
-		
-	}*/
-
-
-=======
->>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
 	return (
 
 		<div className="auth-page">
@@ -142,23 +127,14 @@ async function addUser(e) {
 					</div>
 				</header>
 
-<<<<<<< HEAD
-		
-			<form onSubmit={authUser} autoComplete="off">
-			<input 
-				value={username}
-				autoComplete="username"
-				onChange={(e) => setUsername(e.target.value)}
-				
-			/>
-=======
+
 				<section className="auth-card">
 					<p className="eyebrow">Welcome back</p>
 					<h1>Log In</h1>
 					<p className="auth-copy">Use your demo account to continue into the dashboard.</p>
 
 					<form className="auth-form" onSubmit={authUser}>
->>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
+
 
 					<input 
 						value={username}
@@ -166,11 +142,7 @@ async function addUser(e) {
 						placeholder="Username"
 					/>
 
-<<<<<<< HEAD
-			<button type="submit">Login</button>
-			</form>
-		
-=======
+
 					<input
 						type="password"
 						value={password}
@@ -183,7 +155,7 @@ async function addUser(e) {
 					</form>
 				</section>
 			</div>
->>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
+
 
 
 

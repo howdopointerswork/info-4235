@@ -4,6 +4,7 @@ import Table from "../components/Table.jsx";
 import "./Transactions.css";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { rowCount } from "../components/Table.jsx";
 
 function Transactions() {
 	const [cat, setCat] = useState("");
@@ -12,11 +13,13 @@ function Transactions() {
 	const [desc, setDesc] = useState("");
 	const [active, setActive] = useState(false);
 	const [text, setText] = useState("+ Add");
+	const [count, setCount] = useState(0);
 	const [transactions, setTransactions] = useState([]);
 	const [sortBy, setSortBy] = useState("amount");
 	const [orderBy, setOrderBy] = useState("ascending");
 	const [query, setQuery] = useState("");
 	const [restore, setRestore] = useState([]);
+	const [flag, setFlag] = useState(true);
 
 	const headers = ["ID", "Date", "Category", "Type", "Notes", "Amount"];
 	const ID = Number(localStorage.getItem("ID"));
@@ -229,10 +232,8 @@ async function reset(){
 		setRestore((prev) => [...prev, res]);
 	}
 
-<<<<<<< HEAD
 
 
-	
 
 	
 		
@@ -251,8 +252,7 @@ async function reset(){
 	}
 
 
-=======
->>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
+
 	return (
 		<div className="transactions-shell">
 			<NavBar />

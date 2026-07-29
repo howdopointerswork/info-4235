@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 function Home() {
 	const [news, setNews] = useState([]);
-	const [current] = useState(0);
+	const [current, setCurrent] = useState(0);
 	const [markets, setMarkets] = useState([]);
 	const [newsError, setNewsError] = useState(false);
 	const navigate = useNavigate();
@@ -77,7 +77,7 @@ useEffect(() => {
 	const displayedNews = news.length > 0 ? news[current] : fallbackNewsItem;
 
 
-}, []);
+
 
 
 useEffect(() => {
