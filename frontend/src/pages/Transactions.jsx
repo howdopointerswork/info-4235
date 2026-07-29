@@ -37,9 +37,11 @@ function Transactions(){
 	const navigate = useNavigate();
 
 	useEffect(() => {
+
+		console.log("ID at trans: ",localStorage.getItem("ID"));
 	
 		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
-			console.log("outta here!");
+		
 			navigate("/");
 		}
 	}, []);
@@ -81,12 +83,14 @@ async function reset(){
 useEffect(() => {
 	async function fetchData() {
 	
-		getUser(user);	
-		setID(Number(localStorage.getItem("ID")));
+	//	getUser(user);	
+	//	setID(Number(localStorage.getItem("ID")));
+		console.log("Fetching for:",localStorage.getItem("ID"));
+		console.log("And id is:",ID);	
 			
 		const res = await fetch(`http://localhost:3000/transaction/${ID}`);
 		const data = await res.json();
-
+		
 		setTransactions(data);
 	
 
@@ -147,7 +151,7 @@ useEffect(() => {
 	async function sortArray(e) {
 		e.preventDefault();
 	
-		if(sortBy != "" && transaction){
+		if(sortBy != "" && transactions){
 			if(sortBy == "amount" && orderBy == "ascending"){
 			
 				copyTransactions = [...transactions].sort((a,b) => a.amount - b.amount);
@@ -250,11 +254,11 @@ useEffect(() => {
 
 	
 		
-	console.log("Size here: " + transactions.length);
+
 	rowCount().then(newCount => {
 		setCount(newCount);	
 	});
-	console.log("Row count: " + count);
+
 
 	if(transactions.length > 0 && count > 0 && flag){
 

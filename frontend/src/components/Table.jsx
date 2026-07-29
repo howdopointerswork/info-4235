@@ -67,9 +67,11 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 		};
 		
 		const index = transactions.findIndex( (transaction) => transaction.id === tID);
+		console.log("Size of rest:",restore.length);
+		console.log("Rest contents:",restore);
 		const rIndex = restore.findIndex( (rest) => rest.id === tID);
 		transactions[index] = transaction;
-		restore[rindex] = transaction;
+		restore[rIndex] = transaction;
 
 	
 	//	restore.push(transaction);

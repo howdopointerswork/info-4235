@@ -9,7 +9,9 @@ function Header(){
 		localStorage.setItem("ID", 0);
 
 		console.log("Username: ",localStorage.getItem("userName"));
-		console.log("ID: ",localStorage.getItem("ID"));	
+		console.log("ID: ",localStorage.getItem("ID"));
+		localStorage.removeItem("userName");
+		localStorage.removeItem("ID");
 	}
 
 	

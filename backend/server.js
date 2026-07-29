@@ -10,6 +10,7 @@ const path = require('path');
 const cors = require('cors');
 const Parser = require("rss-parser");
 const axios = require("axios");
+const bcrypt = require("bcrypt");
 
 
 const ex  = express();
@@ -48,25 +49,34 @@ ex.post('/login', async (req, res) => {
 
 	const { username, password } = req.body;
 	 
-
+	const hash = await bcrypt.hash(req.body.password, 10);
 
 	try{
 
-		const user = await prisma.user.findFirst({
-			where: { username }
+		const user = await prisma.user.findUnique({
+			where: { username: req.body.username }
 		});
 	
 		if(!user){
-			console.log("not found");
-			res.json({ success: false,
-				user });
-			//sign up here
+			console.log("not found, signing up...");
+		
+
+			const createUser = await prisma.user.create({
+
+				data: { username: username, password: hash }
+			});
+		
+			console.log("Added user:", createUser.id);
+
+			return res.json({ success: true, createUser, userID: createUser.id});
+					
+			
 		}else{
 			console.log("found");
-		
-			if(user.password != password){
+			const valid = await bcrypt.compare(req.body.password, user.password);
+			if(!valid){
 				console.log("invalid credentials");
-				res.json({ success: false,
+				return res.json({ success: false,
 					user });
 			}else{
 				console.log("success!");
@@ -74,7 +84,7 @@ ex.post('/login', async (req, res) => {
 				id = user.id; 
 				console.log("ID: " + id);
 				
-				res.json({ success: true,
+				return res.json({ success: true,
 					user });
 					
 			}
@@ -92,6 +102,35 @@ ex.post('/login', async (req, res) => {
 
 });
 
+
+ex.post("/signup", async (req, res) => {
+
+	const { username, password } = req.body;
+
+	try{
+		const findUser = await prisma.user.findFirst({
+				where: { username }
+			});
+		if(!findUser){
+
+			const user = await prisma.user.create({
+
+				data: { username, password }
+			});
+		
+			console.log("Added user:", user.id);
+
+			return res.status(201).json(user);
+				
+		}
+
+	}catch(err){
+		console.error("Could not create user");
+		res.status(500).json( {error: err.message } );
+	}
+
+	
+});
 
 ex.put("/transaction/:id", async (req, res) => {
 
@@ -327,7 +366,7 @@ ex.get("/markets", async (req, res) => {
 			})
 
 		);
-		console.log("Server side:",markets);
+	//	console.log("Server side:",markets);
 		if(marketCache){
 			console.log("API fetch failed. Using cache...");
 			return res.json(marketCache);
@@ -454,7 +493,7 @@ ex.get('/User/:username', async (req, res) => {
 			where: { username: username }
 			
 		});
-		res.json(user);
+		return res.json(user);
 
 	}catch(error){
 		console.error(error);
@@ -542,14 +581,16 @@ ex.post('/transaction', async (req, res) => {
 
 ex.get("/transaction/:userId", async (req, res) => {
 
-	const { userId } = req.params; 
+	const { userId } = req.params;
+
+	console.log("Getting transactions for:",userId);
 	
 	const transactions = await prisma.transaction.findMany({
 
 		where: { userId: Number(userId) },
 	});
 	console.log(transactions);
-	res.json(transactions);
+	return res.json(transactions);
 
 
 });

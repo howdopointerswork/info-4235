@@ -3,6 +3,7 @@ import Header from "../components/Header.jsx";
 
 import { useState, useEffect } from "react";
 import {LineChart, PieChart, Pie, Legend, Cell, Line, XAxis, YAxis, Tooltip} from "recharts";
+import { useNavigate } from "react-router-dom";
 
 
 function Budget(){

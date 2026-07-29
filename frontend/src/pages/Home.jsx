@@ -15,9 +15,10 @@ function Home(){
 	const ID = localStorage.getItem("ID");
 	const navigate = useNavigate();
 
-	useEffect(() => {
+useEffect(() => {
+	
 		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
-			console.log("outta here!");
+		
 			navigate("/");
 		}
 	}, []);
@@ -74,7 +75,7 @@ if(news.length === 0){
 }
 
 
-//console.log("Current is:",current);
+
 //console.log("News:",news);
 
 
