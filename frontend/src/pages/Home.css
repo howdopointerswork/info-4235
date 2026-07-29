@@ -1,3 +1,9 @@
+.home-shell {
+	width: min(1240px, 100%);
+	margin: 0 auto;
+	padding: 0 24px 40px;
+}
+
 .gridView {
 	display: grid;
 	gap: 28px;
@@ -310,6 +316,10 @@
 }
 
 @media (max-width: 900px) {
+	.home-shell {
+		padding: 0 16px 32px;
+	}
+
 	.newsTicker .overlay {
 		grid-template-columns: 1fr;
 	}

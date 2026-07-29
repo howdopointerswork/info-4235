@@ -82,117 +82,119 @@ function Home() {
 		<div>
 			<NavBar />
 
-			<div className="newsTicker">
-				<div className="overlay">
-					<img width={400} height={400} src={`${current}.png`} />
-					<h2>{displayedNews.title}</h2>
-					<p>{news.length > 0 ? displayedNews.desc : (newsError ? "Using fallback news..." : displayedNews.desc)}</p>
+			<div className="home-shell">
+				<div className="newsTicker">
+					<div className="overlay">
+						<img width={400} height={400} src={`${current}.png`} />
+						<h2>{displayedNews.title}</h2>
+						<p>{news.length > 0 ? displayedNews.desc : (newsError ? "Using fallback news..." : displayedNews.desc)}</p>
 
-					<a
-						href={displayedNews.link}
-						target="_blank"
-						rel="noreferrer"
-						onClick={() => sessionStorage.setItem(refreshKey, "1")}
-					>
-						Read more
-					</a>
-				</div>
-			</div>
-
-			<div className="markets">
-				<div className="section-heading section-heading--markets">
-					<h2>Market Overview</h2>
-					<p>Current snapshot of major market indexes and funds.</p>
+						<a
+							href={displayedNews.link}
+							target="_blank"
+							rel="noreferrer"
+							onClick={() => sessionStorage.setItem(refreshKey, "1")}
+						>
+							Read more
+						</a>
+					</div>
 				</div>
 
-				<table style={{ margin: "0 auto" }}>
-					<thead>
-						<tr>
-							<td><h3>Name</h3></td>
-							<td><h3>Symbol</h3></td>
-							<td><h3>Price</h3></td>
-							<td><h3>Change</h3></td>
-						</tr>
-					</thead>
+				<div className="markets">
+					<div className="section-heading section-heading--markets">
+						<h2>Market Overview</h2>
+						<p>Current snapshot of major market indexes and funds.</p>
+					</div>
 
-					<tbody>
-						{markets.map((market) => (
-							<tr key={market.symbol}>
-								<td>{market.name}</td>
-								<td>{market.symbol}</td>
-								<td>{market.price}</td>
-								<td style={{ color: market.change > 0 ? "green" : "red" }}>{market.change}</td>
+					<table style={{ margin: "0 auto" }}>
+						<thead>
+							<tr>
+								<td><h3>Name</h3></td>
+								<td><h3>Symbol</h3></td>
+								<td><h3>Price</h3></td>
+								<td><h3>Change</h3></td>
 							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
+						</thead>
 
-			<div className="links">
-				<h2 style={{ marginTop: "4em" }}>Useful Resources</h2>
-				<div className="resource-grid">
-					<section className="resource-card resource-card--blue">
-						<div className="resource-card__header">
-							<h3>Investing</h3>
-							<p>Brokerages to open an account and manage long-term investing.</p>
-						</div>
-						<div className="resource-links">
-							<a href="https://www.wealthsimple.com" className="resource-tile">
-								<img width={200} height={200} src="ws.png" alt="WealthSimple" />
-								<span>WealthSimple</span>
-							</a>
-							<a href="https://www.questrade.com" className="resource-tile">
-								<img width={200} height={200} src="questrade.png" alt="Questrade" />
-								<span>Questrade</span>
-							</a>
-							<a href="https://www.interactivebrokers.com" className="resource-tile">
-								<img width={200} height={200} src="ib.jpg" alt="Interactive Brokers" />
-								<span>Interactive Brokers</span>
-							</a>
-						</div>
-					</section>
+						<tbody>
+							{markets.map((market) => (
+								<tr key={market.symbol}>
+									<td>{market.name}</td>
+									<td>{market.symbol}</td>
+									<td>{market.price}</td>
+									<td style={{ color: market.change > 0 ? "green" : "red" }}>{market.change}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
 
-					<section className="resource-card resource-card--green">
-						<div className="resource-card__header">
-							<h3>Market Research</h3>
-							<p>Useful analysis tools and research publications for deeper reading.</p>
-						</div>
-						<div className="resource-links">
-							<a href="https://www.fool.com" className="resource-tile">
-								<img width={200} height={200} src="fool.png" alt="Motley Fool" />
-								<span>Motley Fool</span>
-							</a>
-							<a href="https://www.seekingalpha.com" className="resource-tile">
-								<img width={200} height={200} src="alpha.png" alt="Seeking Alpha" />
-								<span>Seeking Alpha</span>
-							</a>
-							<a href="https://www.morningstar.com" className="resource-tile">
-								<img width={200} height={200} src="star.png" alt="Morningstar" />
-								<span>Morningstar</span>
-							</a>
-						</div>
-					</section>
+				<div className="links">
+					<h2 style={{ marginTop: "4em" }}>Useful Resources</h2>
+					<div className="resource-grid">
+						<section className="resource-card resource-card--blue">
+							<div className="resource-card__header">
+								<h3>Investing</h3>
+								<p>Brokerages to open an account and manage long-term investing.</p>
+							</div>
+							<div className="resource-links">
+								<a href="https://www.wealthsimple.com" className="resource-tile">
+									<img width={200} height={200} src="ws.png" alt="WealthSimple" />
+									<span>WealthSimple</span>
+								</a>
+								<a href="https://www.questrade.com" className="resource-tile">
+									<img width={200} height={200} src="questrade.png" alt="Questrade" />
+									<span>Questrade</span>
+								</a>
+								<a href="https://www.interactivebrokers.com" className="resource-tile">
+									<img width={200} height={200} src="ib.jpg" alt="Interactive Brokers" />
+									<span>Interactive Brokers</span>
+								</a>
+							</div>
+						</section>
 
-					<section className="resource-card resource-card--amber">
-						<div className="resource-card__header">
-							<h3>News</h3>
-							<p>News sources for live market coverage and quick headlines.</p>
-						</div>
-						<div className="resource-links">
-							<a href="https://www.cnbc.com" className="resource-tile">
-								<img width={200} height={200} src="cnbc.png" alt="CNBC" />
-								<span>CNBC</span>
-							</a>
-							<a href="https://www.bloomberg.com" className="resource-tile">
-								<img width={200} height={200} src="bloomberg.png" alt="Bloomberg" />
-								<span>Bloomberg</span>
-							</a>
-							<a href="https://ca.finance.yahoo.com" className="resource-tile">
-								<img width={200} height={200} src="yahoo.gif" alt="Yahoo Finance" />
-								<span>Yahoo Finance</span>
-							</a>
-						</div>
-					</section>
+						<section className="resource-card resource-card--green">
+							<div className="resource-card__header">
+								<h3>Market Research</h3>
+								<p>Useful analysis tools and research publications for deeper reading.</p>
+							</div>
+							<div className="resource-links">
+								<a href="https://www.fool.com" className="resource-tile">
+									<img width={200} height={200} src="fool.png" alt="Motley Fool" />
+									<span>Motley Fool</span>
+								</a>
+								<a href="https://www.seekingalpha.com" className="resource-tile">
+									<img width={200} height={200} src="alpha.png" alt="Seeking Alpha" />
+									<span>Seeking Alpha</span>
+								</a>
+								<a href="https://www.morningstar.com" className="resource-tile">
+									<img width={200} height={200} src="star.png" alt="Morningstar" />
+									<span>Morningstar</span>
+								</a>
+							</div>
+						</section>
+
+						<section className="resource-card resource-card--amber">
+							<div className="resource-card__header">
+								<h3>News</h3>
+								<p>News sources for live market coverage and quick headlines.</p>
+							</div>
+							<div className="resource-links">
+								<a href="https://www.cnbc.com" className="resource-tile">
+									<img width={200} height={200} src="cnbc.png" alt="CNBC" />
+									<span>CNBC</span>
+								</a>
+								<a href="https://www.bloomberg.com" className="resource-tile">
+									<img width={200} height={200} src="bloomberg.png" alt="Bloomberg" />
+									<span>Bloomberg</span>
+								</a>
+								<a href="https://ca.finance.yahoo.com" className="resource-tile">
+									<img width={200} height={200} src="yahoo.gif" alt="Yahoo Finance" />
+									<span>Yahoo Finance</span>
+								</a>
+							</div>
+						</section>
+					</div>
 				</div>
 			</div>
 		</div>
