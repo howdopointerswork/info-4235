@@ -3,292 +3,264 @@ import NavBar from "../components/NavBar.jsx";
 import "./Budget.css";
 
 import { useState, useEffect } from "react";
-import {LineChart, PieChart, Pie, Legend, Cell, Line, XAxis, YAxis, Tooltip} from "recharts";
+import { PieChart, Pie, Legend, Cell, Tooltip } from "recharts";
 import { useNavigate } from "react-router-dom";
 
-
-function Budget(){
-
+function Budget() {
 	const [transactions, setTransactions] = useState([]);
 	const [target, setTarget] = useState(0);
 
 	const ID = localStorage.getItem("ID");
-	
+
 	let revSum = 0;
 	let expSum = 0;
 	let diff = 0;
-	let goal = 0;
-	let values = [0,0,0,0,0,0,0,0,0,0,0];
-	let percents = [];
-	let categories = ["Housing", "Food", "Transportation", "Health", "Shopping", "Entertainment", "Education", "Finance", "Personal", "Travel", "Misc"];
-	
-	let data = [];
+	const values = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+	const categories = [
+		"Housing",
+		"Food",
+		"Transportation",
+		"Health",
+		"Shopping",
+		"Entertainment",
+		"Education",
+		"Finance",
+		"Personal",
+		"Travel",
+		"Misc"
+	];
 
-	const colors = ["#4287F5", "#16AB2A", "#CC5F10", "#CC2010", "#370A52", "#D9B60B", "#CB0BD9", "#0BD9B6", "#0B3001", "#300701", "#050130"]
+	const colors = [
+		"#3B82F6", // Housing
+		"#10B981", // Food
+		"#F59E0B", // Transportation
+		"#EF4444", // Health
+		"#8B5CF6", // Shopping
+		"#F97316", // Entertainment
+		"#06B6D4", // Education
+		"#14B8A6", // Finance
+		"#84CC16", // Personal
+		"#EC4899", // Travel
+		"#64748B"  // Misc
+	];
 
 	const navigate = useNavigate();
 
 	useEffect(() => {
-	
-		if(localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == ""){
-			console.log("outta here!");
+		if (localStorage.getItem("ID") == 0 || localStorage.getItem("userName") == "") {
 			navigate("/");
 		}
-	}, []);
+	}, [navigate]);
 
-
-
-
-
-useEffect(() => {
-	async function getTransactions(){
-		const res = await fetch(`http://localhost:3000/transaction/${ID}`);
-		const data = await res.json();
-
-		setTransactions(data);
-
+	useEffect(() => {
+		async function getTransactions() {
+			const res = await fetch(`http://localhost:3000/transaction/${ID}`);
+			const data = await res.json();
+			setTransactions(data);
 		}
-	getTransactions()
-}, []);
 
+		getTransactions();
+	}, [ID]);
 
-useEffect(() => {	
+	useEffect(() => {
+		async function getTarget() {
+			const resp = await fetch(`http://localhost:3000/target/${ID}`);
+			const data = await resp.json();
+			setTarget(data.target);
+		}
 
-	async function getTarget(){
+		getTarget();
+	}, [ID]);
 
-		const resp = await fetch(`http://localhost:3000/target/${ID}`);
-		const data = await resp.json();
-
-		setTarget(data.target);
-	}
-
-	getTarget();
-
-}, [localStorage.getItem("userName")]);
-
-
-async function changeTarget() {
-	const resp = await fetch(`http://localhost:3000/target/${ID}`,
-		{
+	async function changeTarget() {
+		await fetch(`http://localhost:3000/target/${ID}`, {
 			method: "PUT",
 			headers: {
-					"Content-Type": "application/json"
+				"Content-Type": "application/json"
 			},
 			body: JSON.stringify({
 				target: target
 			})
-		}
-	);
+		});
+	}
 
-	const data = await resp.json();
-
-
-
-
-
-}
-
-
-
-	if(transactions.length > 0){
-		for(const transaction of transactions){
-
-			if(transaction.type == "income" || transaction.type == ""){
-
+	if (transactions.length > 0) {
+		for (const transaction of transactions) {
+			if (transaction.type == "income" || transaction.type == "") {
 				revSum += transaction.amount;
-			}else{
+			} else {
 				expSum += transaction.amount;
 			}
 		}
 
 		diff = revSum - expSum;
-
 	}
 
-	if(transactions.length > 0){
-		for(const transaction of transactions){
-			
-			if(transaction.type == "expense"){
-			switch(transaction.category.toLowerCase()){
-			
+	if (transactions.length > 0) {
+		for (const transaction of transactions) {
+			if (transaction.type == "expense") {
+				switch (transaction.category.toLowerCase()) {
+					case "housing":
+						values[0] += transaction.amount;
+						break;
+					case "food":
+						values[1] += transaction.amount;
+						break;
+					case "transportation":
+						values[2] += transaction.amount;
+						break;
+					case "health":
+						values[3] += transaction.amount;
+						break;
+					case "shopping":
+						values[4] += transaction.amount;
+						break;
+					case "entertainment":
+						values[5] += transaction.amount;
+						break;
+					case "education":
+						values[6] += transaction.amount;
+						break;
+					case "finance":
+						values[7] += transaction.amount;
+						break;
+					case "personal":
+						values[8] += transaction.amount;
+						break;
+					case "travel":
+						values[9] += transaction.amount;
+						break;
+					case "misc":
+						values[10] += transaction.amount;
+						break;
+					default:
+						values[10] += transaction.amount;
+						break;
+				}
+			}
+		}
+	}
 
+	const data = values.map((value, i) => ({
+		name: categories[i],
+		value: value,
+		percent: expSum > 0 ? Number((value / expSum).toFixed(2)) : 0
+	}));
+
+	function getCategoryIconPath(categoryName) {
+		switch ((categoryName || "").toLowerCase()) {
 			case "housing":
-				values[0] += transaction.amount;
-				break;
+				return "M4 20h16v-8l-8-6-8 6v8zm5-1v-5h6v5H9z";
 			case "food":
-				values[1] += transaction.amount;
-				break;
+				return "M5 2h3v8a2 2 0 11-3 0V2zm4 0h3v8a2 2 0 11-3 0V2zm6 0h3v6h1v14h-5V8h1V2z";
 			case "transportation":
-				values[2] += transaction.amount;
-				break;
+				return "M5 16l1-5 2-4h8l2 4 1 5h-1a2 2 0 11-4 0H10a2 2 0 11-4 0H5zm3-5h8l-1-2H9l-1 2z";
 			case "health":
-				values[3] += transaction.amount;
-				break;
+				return "M10 4h4v4h4v4h-4v4h-4v-4H6V8h4V4z";
 			case "shopping":
-				values[4] += transaction.amount
-				break;
+				return "M6 7h12l-1 11H7L6 7zm3-3h6l1 3H8l1-3z";
 			case "entertainment":
-				values[5] += transaction.amount;
-				break;
+				return "M4 7h16v10H4V7zm3 2v6l6-3-6-3z";
 			case "education":
-				values[6] += transaction.amount;
-				break;
+				return "M3 9l9-5 9 5-9 5-9-5zm3 3.5l6 3.5 6-3.5V16l-6 3-6-3v-3.5z";
 			case "finance":
-				values[7] += transaction.amount;
-				break;
+				return "M12 3a1 1 0 011 1v1.1a4 4 0 010 7.8V15a4 4 0 010 7.8V24h-2v-1.2a5 5 0 01-3.5-1.8l1.4-1.4c.6.6 1.4 1 2.3 1.1v-4.4c-2.3-.5-4-2.1-4-4.4 0-2.3 1.7-4 4-4.4V4a1 1 0 011-1zm-1 3.3c-1.2.3-2 1.2-2 2.4 0 1.2.8 2.1 2 2.4V6.3zm2 11.4v4.4c1.2-.3 2-1.2 2-2.4 0-1.2-.8-2.1-2-2.4z";
 			case "personal":
-				values[8] += transaction.amount;
-				break;
+				return "M12 3a4 4 0 110 8 4 4 0 010-8zm0 10c4 0 7 2.2 7 5v2H5v-2c0-2.8 3-5 7-5z";
 			case "travel":
-				values[9] += transaction.amount;
-				break;
-			case "misc":
-				values[10] += transaction.amount;
-				break;
-
+				return "M2 14l20-5-1.5-2.5-7.2 1.8-4.3-4.8-2.2.6 2.1 5-5.4 1.3-2.4-1.8-1.1.4L5.5 13.5l-3.5.9V14z";
 			default:
-				values[10] += transaction.amount;
-				break;
-
-		}
+				return "M5 4h14v2H5V4zm0 5h14v2H5V9zm0 5h14v2H5v-2zm0 5h14v2H5v-2z";
 		}
 	}
-}
 
-	for(const value of values){
-
-		percents.push((value/expSum).toFixed(2));
-
-
-	}
-
-
-	for(let i=0; i<values.length; i++){
-
-		data.push( {name: categories[i], value: values[i], percent: percents[i] } );
-	}
-
-
-	const time = new Date;
-	const month = time.toString().slice(4,7);
-	const year = time.toString().slice(11,15);
-	console.log("Transactions:",transactions);
-	console.log(time);
-	console.log(month);
-	console.log(year);
-
-	
-
-	return(
-
+	return (
 		<div className="budget-shell">
 			<NavBar />
 
+			<section className="budget-card overview-card">
 				<h2>Overview</h2>
-				<div style={{backgroundColor: "#111111"}}>
-				<table style={{ margin: "0 auto", fontSize: "1.5em", borderSpacing: "20px"}}>
-				
+				<table className="budget-overview-table">
 					<tbody>
 						<tr>
 							<td>Income</td>
-							<td style={{ color: "green" }}>${revSum}</td>
-						
+							<td className="value-positive">${revSum}</td>
 						</tr>
-
 						<tr>
 							<td>Expenses</td>
-							<td style={{ color: "red" }}>${expSum}</td>
+							<td className="value-negative">${expSum}</td>
 						</tr>
-
 						<tr>
 							<td>Remaining</td>
-							<td style={{ color:  revSum - expSum > 0 ? "green" : "red" }}>${revSum - expSum}</td>
+							<td className={revSum - expSum > 0 ? "value-positive" : "value-negative"}>${revSum - expSum}</td>
 						</tr>
-
 						<tr>
 							<td>Savings Rate</td>
-							<td>{((revSum - expSum)/revSum).toFixed(2)}%</td>
-
+							<td>{revSum > 0 ? ((revSum - expSum) / revSum).toFixed(2) : "0.00"}%</td>
 						</tr>
-
 					</tbody>
-
 				</table>
-				</div>
+			</section>
 
-				<div className="goal" style={{marginTop: "4em"}}>
+			<section className="goal">
 				<h2>Goal</h2>
-				<p style={{ fontSize: "1.5em" }}>{diff} / {target}</p>
-				<progress value={diff} max={target}/>
-				<form onSubmit={(e) => { e.preventDefault(); changeTarget(); }}>
-				
-				<input type="number" placeholder="New Target" onChange={(e) => setTarget(e.target.value)} style={{ fontSize: "1.5em" }}/>
-				
-				<button style={{ fontSize: "1.5em", backgroundColor: "green" }} type="submit">Update</button>
-				
+				<p className="goal-value">{diff} / {target}</p>
+				<progress value={diff} max={target || 1} />
+				<form className="goal-form" onSubmit={(e) => { e.preventDefault(); changeTarget(); }}>
+					<input type="number" placeholder="New target" onChange={(e) => setTarget(e.target.value)} />
+					<button type="submit">Update</button>
 				</form>
-		
+			</section>
+
+			<section className="budget-card spending-card">
+				<h2>Your Spending</h2>
+				<div className="spending-grid">
+					<div className="pie-shell">
+						<PieChart width={560} height={460}>
+							<Pie data={data} dataKey="value" nameKey="name">
+								{data.map((entry, index) => (
+									<Cell key={`cell-${index}`} fill={colors[index]} />
+								))}
+							</Pie>
+							<Tooltip content={({ active, payload, label }) => {
+								if (!active || !payload || !payload.length) {
+									return null;
+								}
+
+								return (
+									<div
+										style={{
+											backgroundColor: "#ffffff",
+											color: "#0f172a",
+											padding: "10px",
+											border: "1px solid #cbd5e1",
+											borderRadius: "10px"
+										}}
+									>
+										<div>{label}</div>
+										<div>Value: ${payload[0].value}</div>
+									</div>
+								);
+							}} />
+							<Legend />
+						</PieChart>
+					</div>
+
+					<div className="breakdown">
+						<h3>Breakdown</h3>
+						{data.map((entry) => (
+							<p key={entry.name} className="breakdown-item">
+								<span className="breakdown-icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24"><path d={getCategoryIconPath(entry.name)}/></svg>
+								</span>
+								<span>{entry.name}: ${entry.value} ({entry.percent * 100}%)</span>
+							</p>
+						))}
+					</div>
 				</div>
-
-				<h2 style={{ marginTop: "2em", marginBottom: "2em" }}>Your Spending</h2>
-
-				<div style={{ border: "solid 2px black" }}> 
-			
-				<PieChart style={{ float: "left" }} width={600} height={600}>
-				<Pie 
-					data={data}
-					dataKey="value"
-					nameKey="name"
-				>
-				
-
-				{data.map((entry, index) => (
-					<Cell key={`cell-${index}`} fill={colors[index]} />
-				))}
-				</Pie>
-				<Tooltip     content={({ active, payload, label }) => {
-        if (!active || !payload || !payload.length) {
-            return null;
-        }
-
-        return (
-            <div
-				style={{
-					backgroundColor: "#ffffff",
-					color: "#0f172a",
-					padding: "10px",
-					border: "1px solid #cbd5e1",
-					borderRadius: "10px"
-				}}
-            >
-                <div>{label}</div>
-                <div>
-                    Price: ${payload[0].value}	
-                </div>
-	
-            </div>
-        );
-    }} />
-				<Legend  />
-				</PieChart>
-			
-				
-				
-			<h2>Breakdown</h2>
-				<div className="breakdown" style={{margin: "0 auto", overflowY: "auto", maxHeight: "500px", backgroundColor: "#111111"  }}>
-			
-					{data.map((entry) => (
-						<p key={entry.name} style={{ padding: "1em"}}>{entry.name}: ${entry.value} ({entry.percent*100}%)</p>
-					))}
-			
-				</div>
-
-			</div>
-
-		
+			</section>
 		</div>
 	);
-
 }
 
 export default Budget;
