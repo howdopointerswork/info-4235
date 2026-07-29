@@ -130,7 +130,10 @@ function Home() {
 				</div>
 
 				<div className="links">
-					<h2 style={{ marginTop: "4em" }}>Useful Resources</h2>
+					<div className="section-heading section-heading--resources">
+						<h2>Useful Resources</h2>
+						<p>Quick links for brokerages, market research, and trusted financial news.</p>
+					</div>
 					<div className="resource-grid">
 						<section className="resource-card resource-card--blue">
 							<div className="resource-card__header">

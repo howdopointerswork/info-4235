@@ -113,7 +113,7 @@ function Transactions() {
 	}
 
 	return (
-		<div className="main">
+		<div className="transactions-shell">
 			<NavBar />
 			<div id="transactionsButtons">
 				<div>

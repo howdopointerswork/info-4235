@@ -95,7 +95,8 @@
 	font-size: 0.95rem;
 }
 
-.section-heading--markets {
+.section-heading--markets,
+.section-heading--resources {
 	margin-bottom: 20px;
 	background: linear-gradient(180deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.98));
 }
