@@ -182,7 +182,6 @@ async function changeTarget() {
 	return(
 
 		<div className="budget-shell">
-			<Header />
 			<NavBar />
 
 				<h2>Overview</h2>

@@ -334,8 +334,6 @@ useEffect(() => {
 	return(
 		<div className="main">
 
-			<Header />
-
 			<NavBar />
 		
 			<h2>Dashboard</h2>
