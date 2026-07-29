@@ -25,6 +25,15 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 	
 	const ID = Number(localStorage.getItem("ID"));
 
+	function formatLabel(value) {
+		const text = String(value || "").trim();
+		if (!text) {
+			return "";
+		}
+
+		return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+	}
+
 	const [editID, setEditID] = useState(0); 
 	const [text, setText] = useState("Edit");
 
@@ -180,20 +189,28 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 				<tr>
 					<td>{transaction.id}</td>
 					<td>{transaction.date.toString().slice(0,10)}<br/>{transaction.date.toString().slice(12,16)}</td>
-					<td>{transaction.category}</td>
-					<td style={{ color: transaction.type == "income" ? "green" : "red" }}>{transaction.type}</td>
+					<td>{formatLabel(transaction.category)}</td>
+					<td style={{ color: transaction.type == "income" ? "green" : "red" }}>{formatLabel(transaction.type)}</td>
 					<td>{transaction.description}</td>
 					<td>${transaction.amount}</td>
-					<td><button style={{ backgroundColor: "#999999", color: "black", fontWeight: "bold" }} onClick={() => setEditID(transaction.id)}>Edit</button></td> 
-					<td><button style={{ backgroundColor: "#444444", color: "black", fontWeight: "bold" }} onClick={() => deleteTransaction(transaction.id)}>Delete</button></td>
+					<td><button className="table-action table-action-edit" onClick={() => {
+						setEditID(transaction.id);
+						setNewCategory(transaction.category || "housing");
+						setNewType(transaction.type || "income");
+						setNewDescription(transaction.description || "");
+						setNewAmount(Number(transaction.amount) || 0);
+					}}>Edit</button></td>
+					<td><button className="table-action table-action-delete" onClick={() => deleteTransaction(transaction.id)}>Delete</button></td>
 				</tr>
 				
 				{editID == transaction.id && (
-				<tr>
+				<tr className="edit-row">
+					<td className="edit-spacer">#{transaction.id}</td>
+					<td className="edit-spacer">{transaction.date.toString().slice(0,10)}</td>
 
 
 				
-					<td><select value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
+					<td><select className="edit-control" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
 										
 						<option value="housing">Housing</option>
 
@@ -223,7 +240,7 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 
 
 					<td>
-						<select value={newType} onChange={(e) => setNewType(e.target.value) }>  	
+						<select className="edit-control" value={newType} onChange={(e) => setNewType(e.target.value) }>	 	
 						
 							<option value="income">Income</option>
 						
@@ -234,21 +251,21 @@ function Table( { headers, transactions, setTransactions, restore, setRestore } 
 					</td>
 
 
-					<td><textarea value={newDescription} onChange={(e) => setNewDescription(e.target.value)} />
+					<td><textarea className="edit-control" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} />
 </td>
 
 					<td>
-						<input type="number" value={newAmount} onChange={(e) => setNewAmount(e.target.value)}/>	
+						<input className="edit-control" type="number" value={newAmount} onChange={(e) => setNewAmount(e.target.value)}/>	
 
 					</td>
 					
 					<td>
-						<button className="editButtons" onClick={() => setEditID(0)}>Cancel</button>
+						<button className="table-action table-action-cancel" onClick={() => setEditID(0)}>Cancel</button>
 					</td>
 				
 
 					<td>
-						<button className="deleteButtons" onClick={() => updateTransaction(transaction.id)}>Update</button>
+						<button className="table-action table-action-update" onClick={() => updateTransaction(transaction.id)}>Update</button>
 					</td>
 			
 			

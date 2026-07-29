@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
@@ -10,6 +10,13 @@ function Login(){
 	const [password, setPassword] = useState("");
 
 
+	useEffect(() => {
+		const storedUser = localStorage.getItem("userName");
+		const storedId = localStorage.getItem("ID");
+		if (storedUser && storedUser.trim() !== "" && storedId && storedId !== "0") {
+			navigate("/home");
+		}
+	}, [navigate]);
 
 
 	async function authUser(e) {
@@ -50,10 +57,11 @@ function Login(){
 				localStorage.setItem("ID",res.createUser.id);	
 			}
 
+		else{
+
+
 			navigate("/home");
 
-		}else{
-			console.log("Authentication failed");
 		}
 		
 
@@ -108,6 +116,7 @@ async function addUser(e) {
 		}
 	}
 
+<<<<<<< HEAD
 
 /*	if(localStorage.getItem("userName") != ""){
 	
@@ -117,11 +126,23 @@ async function addUser(e) {
 	}*/
 
 
+=======
+>>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
 	return (
 
-		<div>
-			<h1>Log In</h1>
+		<div className="auth-page">
+			<div className="auth-layout">
+				<header className="auth-nav">
+					<div className="auth-nav-brand">
+						<img src="/moosestaxx-logo.svg" alt="MooseStaxx logo" width={42} height={42} />
+						<div>
+							<strong>MooseStaxx</strong>
+							<span>Personal Finance Tracker</span>
+						</div>
+					</div>
+				</header>
 
+<<<<<<< HEAD
 		
 			<form onSubmit={authUser} autoComplete="off">
 			<input 
@@ -130,16 +151,39 @@ async function addUser(e) {
 				onChange={(e) => setUsername(e.target.value)}
 				
 			/>
+=======
+				<section className="auth-card">
+					<p className="eyebrow">Welcome back</p>
+					<h1>Log In</h1>
+					<p className="auth-copy">Use your demo account to continue into the dashboard.</p>
 
-			<input
-				type="password"
-				value={password}
-				onChange={(e) => setPassword(e.target.value)}
-			/>
+					<form className="auth-form" onSubmit={authUser}>
+>>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
 
+					<input 
+						value={username}
+						onChange={(e) => setUsername(e.target.value)}
+						placeholder="Username"
+					/>
+
+<<<<<<< HEAD
 			<button type="submit">Login</button>
 			</form>
 		
+=======
+					<input
+						type="password"
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
+						placeholder="Password"
+					/>
+
+					<button type="submit">Login</button>
+
+					</form>
+				</section>
+			</div>
+>>>>>>> 64027ddb36c5ccbb6cf96e08eb04dec6850d582d
 
 
 

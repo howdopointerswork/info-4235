@@ -3,6 +3,7 @@ require("dotenv").config();
 
 console.log(process.env.DATABASE_URL);
 
+const fs = require("fs");
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const express = require('express');
@@ -15,6 +16,7 @@ const bcrypt = require("bcrypt");
 
 const ex  = express();
 const port = 3000;
+const frontendDistPath = path.join(__dirname, "../frontend/dist");
 var id = 0;
 const popular = ["AAPL", "MSFT", "NVDA", "AMZN", "TSLA", "GOOGL"];
 const sources = [
@@ -40,6 +42,9 @@ const parser = new Parser();
 ex.use(cors());
 
 ex.use(express.static(__dirname));
+if (fs.existsSync(frontendDistPath)) {
+	ex.use(express.static(frontendDistPath));
+}
 ex.use(express.json());
 
 
@@ -292,98 +297,67 @@ ex.get("/target/:id", async (req, res) => {
 
 ex.get("/markets", async (req, res) => {
 
-
 	if(marketCache && Date.now() - lastUpdated < CACHE_TIME){
 		console.log("Using market cache");
 		return res.json(marketCache);
 	}
 
-	const symbols = [
-		{
-			name: "S&P 500",
-			symbol: "SPY"
-		},
-		{
-			name: "NASDAQ",
-			symbol: "QQQ"
+	// Fallback data keeps the UI usable if the market API is down or rate-limited.
+	const fallbackMarkets = [
+		{ name: "S&P 500", symbol: "SPY", price: "--", change: "--" },
+		{ name: "NASDAQ", symbol: "QQQ", price: "--", change: "--" },
+		{ name: "Dow Jones", symbol: "DIA", price: "--", change: "--" },
+		{ name: "Russell 2000", symbol: "IWM", price: "--", change: "--" },
+		{ name: "Gold", symbol: "GLD", price: "--", change: "--" },
+		{ name: "Silver", symbol: "SLV", price: "--", change: "--" },
+		{ name: "US Oil Fund", symbol: "USO", price: "--", change: "--" }
+	];
 
-		},
-		{
-			name: "Dow Jones",
-			symbol: "DIA"
-
-		},
-		{
-			name: "Russell 2000",
-			symbol: "IWM"
-		},
-	
-
-		{
-
-			name: "Gold",
-			symbol: "GLD"
-
-		},
-
-		{
-			name: "Silver",
-			symbol: "SLV"
-
-		},
-
-		{
-
-			name: "US Oil Fund",
-			symbol: "USO"
-		}
-
-
-	
-		];
-
+	const symbols = fallbackMarkets.map(({ name, symbol }) => ({ name, symbol }));
 
 	try{
+		// Pull the latest quote for each symbol from Finnhub.
 		const markets = await Promise.all(
 			symbols.map(async market => {
-				const resp = await axios.get(
-					"https://api.twelvedata.com/quote",
-					{
-						params: {
-							symbol: market.symbol,
-							apikey: process.env.TWELVE_KEY
-						}
+				const resp = await axios.get("https://finnhub.io/api/v1/quote", {
+					params: {
+						symbol: market.symbol,
+						token: process.env.FINNHUB_API_KEY
 					}
-				);
-				
-				return {
+				});
 
+				return {
 					name: market.name,
 					symbol: market.symbol,
-					price: resp.data.close,
-					change: resp.data.percent_change
+					price: resp.data.c,
+					change: resp.data.dp
 				};
 			})
-
 		);
+
 	//	console.log("Server side:",markets);
 		if(marketCache){
 			console.log("API fetch failed. Using cache...");
 			return res.json(marketCache);
 			
 		}
+
+
+		// Save the successful response so it can be reused for a short time.
+
 		marketCache = markets;
 		lastUpdated = Date.now();
-		res.json(markets);
-
+		return res.json(markets);
 	}catch(err){
-
 		console.error(err);
+
+		// If the live API fails, return the last good cache or the static fallback.
 		if(marketCache){
 			console.log("Using market cache...");
 			return res.json(marketCache);
 		}
-		res.status(500).json( { error: err.message })
+
+		return res.json(fallbackMarkets);
 	}
 
 });
@@ -484,11 +458,11 @@ function getImg(item){
 
 ex.get('/User/:username', async (req, res) => {
 	
-	const { username } = req.params.username;
+	const { username } = req.params;
 
 
 	try{
-		const user = await prisma.User.findFirst({
+		const user = await prisma.user.findFirst({
 
 			where: { username: username }
 			
@@ -743,6 +717,12 @@ ex.post('/User', async (req, res) => {
 	}
 
 });
+
+if (fs.existsSync(frontendDistPath)) {
+	ex.get(/.*/, (req, res) => {
+		res.sendFile(path.join(frontendDistPath, "index.html"));
+	});
+}
 
 ex.listen(port, () => {
 
