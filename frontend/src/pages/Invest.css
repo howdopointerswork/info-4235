@@ -225,7 +225,7 @@
 .popular-section {
 	width: auto;
 	margin: -12px -20px;
-	padding: 28px 20px;
+	padding: 28px 20px 40px;
 	background: aquamarine;
 	border-radius: 0;
 }
@@ -238,7 +238,7 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
-	padding: 8px 0 0;
+	padding: 18px 0 0;
 }
 
 .popular {
@@ -270,31 +270,35 @@
 	padding-right: 4px;
 	display: grid;
 	gap: 12px;
+	background: #f8fbff;
+	border-color: #dbe6f2;
 }
 
 
-.feed-item {
+.feed > div {
 	padding: 16px;
 	border-radius: 14px;
 	background: #ffffff;
-	border: 1px solid var(--line);
+	border: 1px solid #dbe6f2;
 	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+	color: var(--text-strong);
 }
 
-.feed-item h3 {
+.feed > div h3 {
 	margin: 0 0 8px;
 	font-size: 1.02rem;
+	color: var(--text-strong);
 }
 
-.feed-item p {
+.feed > div p {
 	margin: 0 0 10px;
-	color: var(--text);
+	color: #334155;
 	line-height: 1.5;
 }
 
-.feed-item a {
+.feed > div a {
 	font-weight: 600;
-	color: var(--accent);
+	color: #1d4ed8;
 	text-decoration: none;
 }
 
