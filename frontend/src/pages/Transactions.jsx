@@ -24,7 +24,7 @@ function Transactions() {
 	const headers = ["ID", "Date", "Category", "Type", "Notes", "Amount"];
 	const ID = Number(localStorage.getItem("ID"));
 	let copyTransactions = [...transactions];
-
+	console.log("what");
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -46,9 +46,12 @@ function Transactions() {
 
 			setTransactions(data);
 			setRestore(data);
+
+			console.log("Fetching...");	
 		}
 
 		fetchData();
+
 	}, [ID]);
 
 
@@ -212,7 +215,7 @@ async function reset(){
 
 	async function addTransaction(e) {
 		e.preventDefault();
-
+		console.log("adding...");
 		const resp = await fetch("http://localhost:3000/transaction", {
 			method: "POST",
 			headers: {
@@ -228,9 +231,13 @@ async function reset(){
 
 		const res = await resp.json();
 
+		console.log("Trans:",transactions);
+		console.log("Rest:",restore);
+
 		setTransactions((prev) => [...prev, res]);
 		setRestore((prev) => [...prev, res]);
-	}
+
+		}
 
 
 
@@ -321,8 +328,7 @@ async function reset(){
 							</li>
 
 							<li className="field-submit">
-								<button className="add-transaction-submit" type="submit">Add Transaction</button>
-							</li>
+								<button className="add-transaction-submit" type="submit">Add Transaction</button>							</li>
 						</ul>
 					</form>
 

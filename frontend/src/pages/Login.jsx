@@ -150,7 +150,7 @@ async function addUser(e) {
 						placeholder="Password"
 					/>
 
-					<button type="submit">Login</button>
+					<button type="submit">Login/Sign Up</button>
 
 					</form>
 				</section>

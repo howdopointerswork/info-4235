@@ -171,7 +171,7 @@ if(news.length === 0){
 							<div className="resource-links">
 								<a href="https://www.wealthsimple.com" className="resource-tile">
 									<img width={200} height={200} src="ws.png" alt="WealthSimple" />
-									<span>WealthSimple</span>
+									<span>Wealth Simple</span>
 								</a>
 								<a href="https://www.questrade.com" className="resource-tile">
 									<img width={200} height={200} src="questrade.png" alt="Questrade" />
@@ -200,7 +200,7 @@ if(news.length === 0){
 								</a>
 								<a href="https://www.morningstar.com" className="resource-tile">
 									<img width={200} height={200} src="star.png" alt="Morningstar" />
-									<span>Morningstar</span>
+									<span>Morning Star</span>
 								</a>
 							</div>
 						</section>

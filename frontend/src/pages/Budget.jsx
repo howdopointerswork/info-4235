@@ -12,6 +12,8 @@ import { useNavigate } from "react-router-dom";
 function Budget() {
 	const [transactions, setTransactions] = useState([]);
 	const [target, setTarget] = useState(0);
+	const [month, setMonth] = useState("");
+	const [year, setYear] = useState(0);
 
 	const ID = localStorage.getItem("ID");
 
@@ -75,6 +77,14 @@ function Budget() {
 		getTarget();
 	}, [ID]);
 
+
+
+	function resetFilter(){
+
+		setMonth("");
+		
+	}
+
 	async function changeTarget() {
 		await fetch(`http://localhost:3000/target/${ID}`, {
 			method: "PUT",
@@ -100,8 +110,64 @@ function Budget() {
 	}
 
 	if (transactions.length > 0) {
+
+		let convert = 0;
+
+		switch(month.toLowerCase()){
+
+			case "":
+				convert = 0;
+				break;
+			case "jan":
+				convert = 1;
+				break;
+			case "feb":
+				convert = 2;
+				break;
+			case "mar":
+				convert = 3;
+				break;
+			case "apr":
+				convert = 4;
+				break;
+			case "may":
+				convert = 5;
+				break;
+			case "jun":
+				convert = 6;
+				break;
+			case "jul":
+				convert = 7;
+				break;
+			case "aug":
+				convert = 8;
+				break;
+			case "sep":
+				convert = 9;
+				break;
+			case "oct":
+				convert = 10;
+				break;
+			case "nov":
+				convert = 11;
+				break;
+			case "dec":
+				convert = 12;
+				break;
+		
+		}
+
 		for (const transaction of transactions) {
 			if (transaction.type == "expense") {
+
+				const mon = Number(transaction.date.toString().slice(5,7));
+				const yr = Number(transaction.date.toString().slice(0,4)); 
+				const now = new Date();
+				const nowYr = Number(now.toString().slice(11,16));
+
+			
+			
+				if((convert == 0 || mon == convert) && yr == nowYr){
 				switch (transaction.category.toLowerCase()) {
 					case "housing":
 						values[0] += transaction.amount;
@@ -140,6 +206,8 @@ function Budget() {
 						values[10] += transaction.amount;
 						break;
 				}
+
+				}
 			}
 		}
 	}
@@ -149,6 +217,8 @@ function Budget() {
 		value: value,
 		percent: expSum > 0 ? Number((value / expSum).toFixed(2)) : 0
 	}));
+
+
 
 	function getCategoryIconPath(categoryName) {
 		switch ((categoryName || "").toLowerCase()) {
@@ -176,6 +246,8 @@ function Budget() {
 				return "M5 4h14v2H5V4zm0 5h14v2H5V9zm0 5h14v2H5v-2zm0 5h14v2H5v-2z";
 		}
 	}
+
+
 
 	return (
 		<div className="budget-shell">
@@ -217,6 +289,24 @@ function Budget() {
 
 			<section className="budget-card spending-card">
 				<h2>Your Spending</h2>
+				<label for="filterMonth">Filter by Month</label>
+				<select style={{ marginLeft: "1em" }} name="filterMonth"  onChange={(e) => setMonth(e.target.value)}>
+					<option>Jan</option>
+					<option>Feb</option>
+					<option>Mar</option>
+					<option>Apr</option>
+					<option>May</option>
+					<option>Jun</option>
+					<option>Jul</option>
+					<option>Aug</option>
+					<option>Sep</option>
+					<option>Oct</option>
+					<option>Nov</option>
+					<option>Dec</option>
+				
+				</select>
+
+				<button onClick={resetFilter} style={{ marginLeft: "1em" }}>Reset</button>
 				<div className="spending-grid">
 					<div className="pie-shell">
 						<PieChart width={560} height={460}>
