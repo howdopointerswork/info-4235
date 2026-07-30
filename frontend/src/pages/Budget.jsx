@@ -302,7 +302,7 @@ function Budget() {
 
 			<section className="budget-card spending-card">
 				<h2>Your Spending</h2>
-				<label for="filterMonth">Filter by Month</label>
+				<label htmlFor="filterMonth">Filter by Month</label>
 				<select style={{ marginLeft: "1em" }} name="filterMonth"  onChange={(e) => setMonth(e.target.value)}>
 					<option>Jan</option>
 					<option>Feb</option>
