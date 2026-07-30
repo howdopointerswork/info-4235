@@ -97,17 +97,9 @@ function Budget() {
 		});
 	}
 
-	if (transactions.length > 0) {
-		for (const transaction of transactions) {
-			if (transaction.type == "income" || transaction.type == "") {
-				revSum += transaction.amount;
-			} else {
-				expSum += transaction.amount;
-			}
-		}
 
-		diff = revSum - expSum;
-	}
+
+
 
 	if (transactions.length > 0) {
 
@@ -156,6 +148,27 @@ function Budget() {
 				break;
 		
 		}
+
+	if (transactions.length > 0) {
+		for (const transaction of transactions) {
+			const mon = Number(transaction.date.toString().slice(5,7));
+			const yr = Number(transaction.date.toString().slice(0,4)); 
+			const now = new Date();
+			const nowYr = Number(now.toString().slice(11,16));
+
+
+			if (transaction.type == "income" || transaction.type == "") {
+				revSum += transaction.amount;
+			} else {
+				if((convert == 0 || mon == convert) && nowYr == yr){
+				expSum += transaction.amount;
+				}
+			}
+		}
+
+		diff = revSum - expSum;
+	}
+
 
 		for (const transaction of transactions) {
 			if (transaction.type == "expense") {
